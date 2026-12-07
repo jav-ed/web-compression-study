@@ -7,7 +7,7 @@ Web_Compression_Study is one reproducible study, public on GitHub as `jav-ed/web
 Entry points:
 
 - `README.md`: the public front page.
-- `questions.md`: the questions the study answers, from the side of a site builder; the findings report follows its order. A draft until the matrix is settled.
+- `questions.md` gives the decisions the study measures, from the side of a site builder. `findings.md` opens with the deploy choice and then answers the questions in order.
 
 ## Docs
 

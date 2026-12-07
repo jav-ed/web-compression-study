@@ -1,0 +1,4 @@
+profile,codec,minimum_input_bytes,files,sidecars_skipped,sidecar_bytes_removed,net_payload_delta_bytes,positive_payload_loss_bytes,all_sidecar_bytes,positive_loss_limit_fraction
+candidate-2,brotli,512,341,44,7617,4307,4313,5289659,0.001
+candidate-2,gzip,512,341,44,8785,3139,3326,6451041,0.001
+candidate-2,zstd,512,341,44,8395,3529,3561,5818095,0.001

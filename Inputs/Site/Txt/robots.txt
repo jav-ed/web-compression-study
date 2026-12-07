@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+
+# Block internal tooling/areas 
+# This uses explicit prefix matching (standards-compliant, works for ALL crawlers)
+Disallow: /en/live-editor/
+Disallow: /de/live-editor/
+Disallow: /es/live-editor/
+Disallow: /fr/live-editor/
+Disallow: /zh/live-editor/
+Disallow: /en/admin/
+Disallow: /de/admin/
+Disallow: /es/admin/
+Disallow: /fr/admin/
+Disallow: /zh/admin/
+
+Sitemap: https://javedab.com/sitemap-index.xml

@@ -1,0 +1,4 @@
+codec,level,default_level,site_panel_files,site_panel_bytes,default_site_panel_bytes,sum_cohort_cpu_medians_s,maximum_panel_growth,additional_timed_levels
+brotli,10,11,34,359019,352684,1.7714960000000002,0.05,
+gzip,7,12,34,454588,434634,0.05907,0.05,7
+zstd,15,19,34,408910,391223,0.370361,0.05,
