@@ -14,7 +14,7 @@ On p120, a **512-byte minimum original size** skips **44 of 341 eligible files**
 
 If the pipeline checks the actual saving per sidecar, a **32-byte saving floor** skips **13, 17 and 14** outputs respectively. The net payload changes are **+77, −103 and −9 bytes**. At a **128-byte saving floor**, those counts become **27, 35 and 34**, with net increases of **1,328, 1,621 and 1,844 bytes**. These models count one identity response for each skipped sidecar. Actual file-system allocation and request mix can change the storage and delivery benefit. [Saving-floor data](Charts/saving_floor.csv), [calculation](Code/Bench/Trials/policy.py)
 
-The 64-file panel shows the spread by file type. At the candidate settings, **3 of 13** fixtures smaller than 256 bytes grew under Brotli, **8 of 13** under gzip and **5 of 13** under Zstd. The table gives the median percentage saved on non-empty files. The empty TXT control is in the byte CSV and excluded from percentage denominators. [Sized fixtures](Inputs/manifest.csv), [per-file bytes](Data/bytes.csv), [size bands](Charts/size_bands.csv), [chart code](Code/Bench/charts.py)
+The 64-file panel shows the spread by file type. At the candidate settings, **2 of 12** non-empty fixtures smaller than 256 bytes grew under Brotli, **7 of 12** under gzip and **4 of 12** under Zstd. The table gives the median percentage saved on non-empty files. The empty TXT control is in the byte CSV and excluded from percentage denominators. [Sized fixtures](Inputs/manifest.csv), [per-file bytes](Data/bytes.csv), [size bands](Charts/size_bands.csv), [chart code](Code/Bench/charts.py)
 
 | Type | Files | Brotli 10 | gzip 7 | Zstd 15 |
 | --- | ---: | ---: | ---: | ---: |
