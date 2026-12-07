@@ -1,0 +1,4 @@
+cache,threads,accepted_runs,median_wall_s,min_wall_s,max_wall_s,median_cpu_s,median_rss_kib,median_worker_peak_sample_bytes,brotli_hits,brotli_misses,brotli_hit_input_bytes,gzip_hits,gzip_misses,gzip_hit_input_bytes,zstd_hits,zstd_misses,zstd_hit_input_bytes
+empty,2,3,23.133085952,22.218957012,24.567993092,45.739166,61160,670916608,0,341,0,0,341,0,0,341,0
+warm,2,3,0.066154772,0.061944817,0.077754284,0.068162,34408,597827584,341,0,29140889,341,0,29140889,341,0,29140889
+changed,2,3,19.697808341,19.477500684,20.679745242,38.019645,34408,633552896,150,191,4458991,150,191,4458991,150,191,4458991

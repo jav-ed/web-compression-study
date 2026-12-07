@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="renderer-vs-skill-root" viewBox="0 0 660 360" width="660" data-natural-width="660" role="img" aria-labelledby="renderer-vs-skill-title renderer-vs-skill-desc">
+  <title id="renderer-vs-skill-title">Where a diagram depends on upstream</title>
+  <desc id="renderer-vs-skill-desc">With a renderer, the Mermaid text in the repository goes out to an upstream renderer package and comes back as the committed SVG, so every change depends on that package and its maintainer. With the skill, a text note goes to the agent with a reviewed copy of the skill inside the repository, which draws the committed SVG, so nothing outside the repository is needed.</desc>
+  <style>
+    #renderer-vs-skill-root {
+      --dd-paper:       var(--background);
+      --dd-paper-2:     color-mix(in srgb, var(--foreground) 4%, var(--background));
+      --dd-ink:         var(--foreground);
+      --dd-muted:       var(--muted-foreground);
+      --dd-soft:        var(--muted-foreground);
+      --dd-rule-solid:  var(--border);
+      --dd-accent:      var(--primary);
+      --dd-accent-tint: color-mix(in srgb, var(--primary) 8%, var(--background));
+      --dd-serif: var(--fnt_Newsreader), ui-serif, Georgia, serif;
+      --dd-sans:  var(--fnt_Instrument_Sans), ui-sans-serif, system-ui, sans-serif;
+      --dd-mono:  var(--fnt_Maple_Mono), ui-monospace, monospace;
+    }
+    #renderer-vs-skill-root .name { font-family: var(--dd-sans); font-size: 14px; font-weight: 600; fill: var(--dd-ink); text-anchor: middle; }
+    #renderer-vs-skill-root .sub  { font-family: var(--dd-mono); font-size: 11px; fill: var(--dd-muted); text-anchor: middle; }
+    #renderer-vs-skill-root .tag  { font-family: var(--dd-mono); font-size: 9px; letter-spacing: 0.08em; text-anchor: middle; }
+    #renderer-vs-skill-root .lbl  { font-family: var(--dd-mono); font-size: 10px; letter-spacing: 0.06em; fill: var(--dd-soft); text-anchor: middle; }
+    #renderer-vs-skill-root .eyebrow { font-family: var(--dd-mono); font-size: 9px; letter-spacing: 0.14em; fill: var(--dd-soft); }
+    #renderer-vs-skill-root .callout { font-family: var(--dd-serif); font-size: 14px; font-style: italic; fill: var(--dd-ink); }
+  </style>
+  <defs>
+    <marker id="renderer-vs-skill-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="var(--dd-muted)"/>
+    </marker>
+    <marker id="renderer-vs-skill-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="var(--dd-accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Zone: everything the site holds itself (drawn first) -->
+  <rect x="20" y="120" width="620" height="200" rx="8" fill="color-mix(in srgb, var(--dd-ink) 2%, transparent)" stroke="color-mix(in srgb, var(--dd-ink) 22%, transparent)" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <rect x="150" y="124" width="128" height="16" rx="2" fill="var(--dd-paper)"/>
+  <text class="eyebrow" x="156" y="136">IN THE REPOSITORY</text>
+
+  <!-- Arrows (before nodes) -->
+  <path d="M 110,152 V 68 Q 110,60 118,60 H 260" fill="none" stroke="var(--dd-muted)" stroke-width="1.2" marker-end="url(#renderer-vs-skill-arrow)"/>
+  <path d="M 400,60 H 542 Q 550,60 550,68 V 240" fill="none" stroke="var(--dd-muted)" stroke-width="1.2" marker-end="url(#renderer-vs-skill-arrow)"/>
+  <line x1="180" y1="272" x2="260" y2="272" stroke="var(--dd-muted)" stroke-width="1.2" marker-end="url(#renderer-vs-skill-arrow)"/>
+  <line x1="400" y1="272" x2="480" y2="272" stroke="var(--dd-accent)" stroke-width="1.4" marker-end="url(#renderer-vs-skill-arrow-accent)"/>
+
+  <!-- Arrow labels on masks, 6px above their line -->
+  <rect x="148" y="38" width="84" height="16" rx="2" fill="var(--dd-paper)"/>
+  <text class="lbl" x="190" y="50">EVERY CHANGE</text>
+  <rect x="420" y="250" width="40" height="16" rx="2" fill="var(--dd-paper)"/>
+  <text class="lbl" x="440" y="262">DRAWS</text>
+
+  <!-- Nodes -->
+  <g>
+    <rect x="260" y="28" width="140" height="64" rx="6" fill="var(--dd-paper)"/>
+    <rect x="260" y="28" width="140" height="64" rx="6" fill="var(--dd-paper-2)" stroke="var(--dd-muted)" stroke-width="1" stroke-dasharray="4,3"/>
+    <rect x="268" y="36" width="60" height="14" rx="2" fill="none" stroke="var(--dd-rule-solid)" stroke-width="0.8"/>
+    <text class="tag" x="298" y="46" fill="var(--dd-muted)">UPSTREAM</text>
+    <text class="name" x="330" y="68">Renderer</text>
+    <text class="sub" x="330" y="84">npm package</text>
+  </g>
+  <g>
+    <rect x="40" y="152" width="140" height="64" rx="6" fill="var(--dd-paper)"/>
+    <rect x="40" y="152" width="140" height="64" rx="6" fill="var(--dd-paper)" stroke="var(--dd-rule-solid)" stroke-width="1"/>
+    <rect x="48" y="160" width="34" height="14" rx="2" fill="none" stroke="var(--dd-rule-solid)" stroke-width="0.8"/>
+    <text class="tag" x="65" y="170" fill="var(--dd-muted)">TEXT</text>
+    <text class="name" x="110" y="192">Mermaid text</text>
+    <text class="sub" x="110" y="208">.mmd file</text>
+  </g>
+  <g>
+    <rect x="40" y="240" width="140" height="64" rx="6" fill="var(--dd-paper)"/>
+    <rect x="40" y="240" width="140" height="64" rx="6" fill="var(--dd-paper)" stroke="var(--dd-rule-solid)" stroke-width="1"/>
+    <rect x="48" y="248" width="34" height="14" rx="2" fill="none" stroke="var(--dd-rule-solid)" stroke-width="0.8"/>
+    <text class="tag" x="65" y="258" fill="var(--dd-muted)">TEXT</text>
+    <text class="name" x="110" y="280">Text note</text>
+    <text class="sub" x="110" y="296">.md beside the SVG</text>
+  </g>
+  <g>
+    <rect x="260" y="240" width="140" height="64" rx="6" fill="var(--dd-paper)"/>
+    <rect x="260" y="240" width="140" height="64" rx="6" fill="var(--dd-accent-tint)" stroke="var(--dd-accent)" stroke-width="1.2"/>
+    <rect x="268" y="248" width="40" height="14" rx="2" fill="none" stroke="var(--dd-accent)" stroke-width="0.8"/>
+    <text class="tag" x="288" y="258" fill="var(--dd-accent)">SKILL</text>
+    <text class="name" x="330" y="280">Agent + skill</text>
+    <text class="sub" x="330" y="296">reviewed copy</text>
+  </g>
+  <g>
+    <rect x="480" y="240" width="140" height="64" rx="6" fill="var(--dd-paper)"/>
+    <rect x="480" y="240" width="140" height="64" rx="6" fill="var(--dd-paper)" stroke="var(--dd-ink)" stroke-width="1"/>
+    <rect x="488" y="248" width="48" height="14" rx="2" fill="none" stroke="var(--dd-rule-solid)" stroke-width="0.8"/>
+    <text class="tag" x="512" y="258" fill="var(--dd-muted)">OUTPUT</text>
+    <text class="name" x="550" y="280">SVG</text>
+    <text class="sub" x="550" y="296">committed, inlined</text>
+  </g>
+
+  <!-- Callouts in the margins -->
+  <text class="callout" x="640" y="24" text-anchor="end">if its maintainer stops:</text>
+  <text class="callout" x="640" y="42" text-anchor="end">a frozen version, or a fork</text>
+  <text class="callout" x="330" y="346" text-anchor="middle">a reviewed copy keeps working if upstream stops</text>
+</svg>

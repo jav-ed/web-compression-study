@@ -1,0 +1,193 @@
+profile,codec,type,band_lower_bytes,size_band,files,files_grew,median_saved_bytes,min_saved_bytes,max_saved_bytes,total_saved_bytes
+candidate,brotli,css,0,<256 B,2,0,36.5,12,61,73
+candidate,brotli,css,1024,1–8 KiB,4,0,5401.0,3862,6479,21143
+candidate,brotli,css,8192,8–64 KiB,2,0,12401.5,9814,14989,24803
+candidate,brotli,css,65536,64–512 KiB,3,0,154956,145800,164902,465658
+candidate,brotli,html,0,<256 B,3,0,66,40,115,221
+candidate,brotli,html,1024,1–8 KiB,2,0,2066.0,1232,2900,4132
+candidate,brotli,html,8192,8–64 KiB,2,0,13217.5,13143,13292,26435
+candidate,brotli,html,65536,64–512 KiB,8,0,170037.5,56825,273233,1417946
+candidate,brotli,js,0,<256 B,1,0,20,20,20,20
+candidate,brotli,js,256,256 B–1 KiB,3,0,334,211,403,948
+candidate,brotli,js,1024,1–8 KiB,4,0,1709.0,821,2647,6886
+candidate,brotli,js,65536,64–512 KiB,1,0,317303,317303,317303,317303
+candidate,brotli,js,524288,512 KiB–2 MiB,1,0,820319,820319,820319,820319
+candidate,brotli,json,0,<256 B,1,1,-4,-4,-4,-4
+candidate,brotli,json,1024,1–8 KiB,1,0,1137,1137,1137,1137
+candidate,brotli,json,8192,8–64 KiB,1,0,10078,10078,10078,10078
+candidate,brotli,json,65536,64–512 KiB,2,0,101906.0,70007,133805,203812
+candidate,brotli,json,524288,512 KiB–2 MiB,1,0,910684,910684,910684,910684
+candidate,brotli,svg,0,<256 B,1,0,0,0,0,0
+candidate,brotli,svg,256,256 B–1 KiB,2,0,147.0,105,189,294
+candidate,brotli,svg,1024,1–8 KiB,5,0,5461,1324,5553,23289
+candidate,brotli,svg,8192,8–64 KiB,2,0,11576.5,7918,15235,23153
+candidate,brotli,svg,65536,64–512 KiB,1,0,56050,56050,56050,56050
+candidate,brotli,txt,0,<256 B,2,1,-1.0,-3,1,-2
+candidate,brotli,txt,256,256 B–1 KiB,1,0,247,247,247,247
+candidate,brotli,txt,1024,1–8 KiB,1,0,3949,3949,3949,3949
+candidate,brotli,txt,8192,8–64 KiB,1,0,37843,37843,37843,37843
+candidate,brotli,wasm,0,<256 B,1,1,-2,-2,-2,-2
+candidate,brotli,wasm,524288,512 KiB–2 MiB,1,0,374238,374238,374238,374238
+candidate,brotli,xml,0,<256 B,2,0,48.5,16,81,97
+candidate,brotli,xml,8192,8–64 KiB,1,0,30907,30907,30907,30907
+candidate,brotli,xml,65536,64–512 KiB,1,0,112763,112763,112763,112763
+candidate,gzip,css,0,<256 B,2,1,13.5,-7,34,27
+candidate,gzip,css,1024,1–8 KiB,4,0,5225.5,3678,6302,20431
+candidate,gzip,css,8192,8–64 KiB,2,0,12077.5,9599,14556,24155
+candidate,gzip,css,65536,64–512 KiB,3,0,150147,141333,159921,451401
+candidate,gzip,html,0,<256 B,3,0,34,6,57,97
+candidate,gzip,html,1024,1–8 KiB,2,0,1981.5,1160,2803,3963
+candidate,gzip,html,8192,8–64 KiB,2,0,12593.0,12415,12771,25186
+candidate,gzip,html,65536,64–512 KiB,8,0,160507.0,55039,257756,1342693
+candidate,gzip,js,0,<256 B,1,1,-16,-16,-16,-16
+candidate,gzip,js,256,256 B–1 KiB,3,0,283,158,328,769
+candidate,gzip,js,1024,1–8 KiB,4,0,1562.5,721,2505,6351
+candidate,gzip,js,65536,64–512 KiB,1,0,297832,297832,297832,297832
+candidate,gzip,js,524288,512 KiB–2 MiB,1,0,755495,755495,755495,755495
+candidate,gzip,json,0,<256 B,1,1,-16,-16,-16,-16
+candidate,gzip,json,1024,1–8 KiB,1,0,1083,1083,1083,1083
+candidate,gzip,json,8192,8–64 KiB,1,0,9801,9801,9801,9801
+candidate,gzip,json,65536,64–512 KiB,2,0,99068.5,67975,130162,198137
+candidate,gzip,json,524288,512 KiB–2 MiB,1,0,895905,895905,895905,895905
+candidate,gzip,svg,0,<256 B,1,1,-10,-10,-10,-10
+candidate,gzip,svg,256,256 B–1 KiB,2,0,125.0,86,164,250
+candidate,gzip,svg,1024,1–8 KiB,5,0,5189,1246,5363,22197
+candidate,gzip,svg,8192,8–64 KiB,2,0,11042.5,7700,14385,22085
+candidate,gzip,svg,65536,64–512 KiB,1,0,53023,53023,53023,53023
+candidate,gzip,txt,0,<256 B,2,2,-23.0,-23,-23,-46
+candidate,gzip,txt,256,256 B–1 KiB,1,0,205,205,205,205
+candidate,gzip,txt,1024,1–8 KiB,1,0,3799,3799,3799,3799
+candidate,gzip,txt,8192,8–64 KiB,1,0,37705,37705,37705,37705
+candidate,gzip,wasm,0,<256 B,1,1,-20,-20,-20,-20
+candidate,gzip,wasm,524288,512 KiB–2 MiB,1,0,340229,340229,340229,340229
+candidate,gzip,xml,0,<256 B,2,1,21.0,-8,50,42
+candidate,gzip,xml,8192,8–64 KiB,1,0,30134,30134,30134,30134
+candidate,gzip,xml,65536,64–512 KiB,1,0,111083,111083,111083,111083
+candidate,zstd,css,0,<256 B,2,0,27.0,6,48,54
+candidate,zstd,css,1024,1–8 KiB,4,0,5297.0,3825,6312,20731
+candidate,zstd,css,8192,8–64 KiB,2,0,12185.5,9624,14747,24371
+candidate,zstd,css,65536,64–512 KiB,3,0,153810,144748,163725,462283
+candidate,zstd,html,0,<256 B,3,0,44,18,67,129
+candidate,zstd,html,1024,1–8 KiB,2,0,2011.0,1182,2840,4022
+candidate,zstd,html,8192,8–64 KiB,2,0,12645.0,12452,12838,25290
+candidate,zstd,html,65536,64–512 KiB,8,0,166482.5,55835,262901,1375423
+candidate,zstd,js,0,<256 B,1,1,-4,-4,-4,-4
+candidate,zstd,js,256,256 B–1 KiB,3,0,286,161,328,775
+candidate,zstd,js,1024,1–8 KiB,4,0,1558.5,720,2509,6346
+candidate,zstd,js,65536,64–512 KiB,1,0,306406,306406,306406,306406
+candidate,zstd,js,524288,512 KiB–2 MiB,1,0,795058,795058,795058,795058
+candidate,zstd,json,0,<256 B,1,1,-9,-9,-9,-9
+candidate,zstd,json,1024,1–8 KiB,1,0,1095,1095,1095,1095
+candidate,zstd,json,8192,8–64 KiB,1,0,10022,10022,10022,10022
+candidate,zstd,json,65536,64–512 KiB,2,0,100808.0,69283,132333,201616
+candidate,zstd,json,524288,512 KiB–2 MiB,1,0,903309,903309,903309,903309
+candidate,zstd,svg,0,<256 B,1,0,1,1,1,1
+candidate,zstd,svg,256,256 B–1 KiB,2,0,132.5,96,169,265
+candidate,zstd,svg,1024,1–8 KiB,5,0,5210,1277,5372,22309
+candidate,zstd,svg,8192,8–64 KiB,2,0,11385.0,7733,15037,22770
+candidate,zstd,svg,65536,64–512 KiB,1,0,55436,55436,55436,55436
+candidate,zstd,txt,0,<256 B,2,2,-9.0,-9,-9,-18
+candidate,zstd,txt,256,256 B–1 KiB,1,0,220,220,220,220
+candidate,zstd,txt,1024,1–8 KiB,1,0,3876,3876,3876,3876
+candidate,zstd,txt,8192,8–64 KiB,1,0,37831,37831,37831,37831
+candidate,zstd,wasm,0,<256 B,1,1,-9,-9,-9,-9
+candidate,zstd,wasm,524288,512 KiB–2 MiB,1,0,351651,351651,351651,351651
+candidate,zstd,xml,0,<256 B,2,0,30.0,0,60,60
+candidate,zstd,xml,8192,8–64 KiB,1,0,30771,30771,30771,30771
+candidate,zstd,xml,65536,64–512 KiB,1,0,112654,112654,112654,112654
+default,brotli,css,0,<256 B,2,0,36.0,13,59,72
+default,brotli,css,1024,1–8 KiB,4,0,5430.0,3860,6504,21224
+default,brotli,css,8192,8–64 KiB,2,0,12461.5,9864,15059,24923
+default,brotli,css,65536,64–512 KiB,3,0,155469,146267,165480,467216
+default,brotli,html,0,<256 B,3,0,68,41,124,233
+default,brotli,html,1024,1–8 KiB,2,0,2071.0,1232,2910,4142
+default,brotli,html,8192,8–64 KiB,2,0,13313.5,13214,13413,26627
+default,brotli,html,65536,64–512 KiB,8,0,170377.5,57050,274332,1422042
+default,brotli,js,0,<256 B,1,0,20,20,20,20
+default,brotli,js,256,256 B–1 KiB,3,0,337,216,409,962
+default,brotli,js,1024,1–8 KiB,4,0,1720.5,838,2699,6978
+default,brotli,js,65536,64–512 KiB,1,0,319241,319241,319241,319241
+default,brotli,js,524288,512 KiB–2 MiB,1,0,824498,824498,824498,824498
+default,brotli,json,0,<256 B,1,1,-4,-4,-4,-4
+default,brotli,json,1024,1–8 KiB,1,0,1142,1142,1142,1142
+default,brotli,json,8192,8–64 KiB,1,0,10178,10178,10178,10178
+default,brotli,json,65536,64–512 KiB,2,0,102188.5,70180,134197,204377
+default,brotli,json,524288,512 KiB–2 MiB,1,0,919625,919625,919625,919625
+default,brotli,svg,0,<256 B,1,0,0,0,0,0
+default,brotli,svg,256,256 B–1 KiB,2,0,154.0,128,180,308
+default,brotli,svg,1024,1–8 KiB,5,0,5485,1339,5569,23383
+default,brotli,svg,8192,8–64 KiB,2,0,11655.0,7935,15375,23310
+default,brotli,svg,65536,64–512 KiB,1,0,56490,56490,56490,56490
+default,brotli,txt,0,<256 B,2,2,-3.5,-4,-3,-7
+default,brotli,txt,256,256 B–1 KiB,1,0,249,249,249,249
+default,brotli,txt,1024,1–8 KiB,1,0,3962,3962,3962,3962
+default,brotli,txt,8192,8–64 KiB,1,0,37843,37843,37843,37843
+default,brotli,wasm,0,<256 B,1,1,-2,-2,-2,-2
+default,brotli,wasm,524288,512 KiB–2 MiB,1,0,381118,381118,381118,381118
+default,brotli,xml,0,<256 B,2,0,58.0,24,92,116
+default,brotli,xml,8192,8–64 KiB,1,0,30932,30932,30932,30932
+default,brotli,xml,65536,64–512 KiB,1,0,112864,112864,112864,112864
+default,gzip,css,0,<256 B,2,1,13.5,-7,34,27
+default,gzip,css,1024,1–8 KiB,4,0,5238.0,3702,6323,20501
+default,gzip,css,8192,8–64 KiB,2,0,12180.5,9632,14729,24361
+default,gzip,css,65536,64–512 KiB,3,0,151092,142238,160930,454260
+default,gzip,html,0,<256 B,3,0,33,6,57,96
+default,gzip,html,1024,1–8 KiB,2,0,1982.5,1162,2803,3965
+default,gzip,html,8192,8–64 KiB,2,0,12639.5,12444,12835,25279
+default,gzip,html,65536,64–512 KiB,8,0,161754.5,55411,262068,1358951
+default,gzip,js,0,<256 B,1,1,-16,-16,-16,-16
+default,gzip,js,256,256 B–1 KiB,3,0,286,158,333,777
+default,gzip,js,1024,1–8 KiB,4,0,1574.0,723,2524,6395
+default,gzip,js,65536,64–512 KiB,1,0,302321,302321,302321,302321
+default,gzip,js,524288,512 KiB–2 MiB,1,0,767319,767319,767319,767319
+default,gzip,json,0,<256 B,1,1,-16,-16,-16,-16
+default,gzip,json,1024,1–8 KiB,1,0,1084,1084,1084,1084
+default,gzip,json,8192,8–64 KiB,1,0,9902,9902,9902,9902
+default,gzip,json,65536,64–512 KiB,2,0,99913.0,68587,131239,199826
+default,gzip,json,524288,512 KiB–2 MiB,1,0,906365,906365,906365,906365
+default,gzip,svg,0,<256 B,1,1,-10,-10,-10,-10
+default,gzip,svg,256,256 B–1 KiB,2,0,126.0,86,166,252
+default,gzip,svg,1024,1–8 KiB,5,0,5211,1259,5376,22292
+default,gzip,svg,8192,8–64 KiB,2,0,11191.0,7718,14664,22382
+default,gzip,svg,65536,64–512 KiB,1,0,54376,54376,54376,54376
+default,gzip,txt,0,<256 B,2,2,-21.5,-23,-20,-43
+default,gzip,txt,256,256 B–1 KiB,1,0,206,206,206,206
+default,gzip,txt,1024,1–8 KiB,1,0,3800,3800,3800,3800
+default,gzip,txt,8192,8–64 KiB,1,0,37705,37705,37705,37705
+default,gzip,wasm,0,<256 B,1,1,-20,-20,-20,-20
+default,gzip,wasm,524288,512 KiB–2 MiB,1,0,350990,350990,350990,350990
+default,gzip,xml,0,<256 B,2,1,21.0,-8,50,42
+default,gzip,xml,8192,8–64 KiB,1,0,30238,30238,30238,30238
+default,gzip,xml,65536,64–512 KiB,1,0,111422,111422,111422,111422
+default,zstd,css,0,<256 B,2,0,27.0,6,48,54
+default,zstd,css,1024,1–8 KiB,4,0,5297.5,3828,6311,20734
+default,zstd,css,8192,8–64 KiB,2,0,12204.0,9628,14780,24408
+default,zstd,css,65536,64–512 KiB,3,0,154033,144954,163982,462969
+default,zstd,html,0,<256 B,3,0,44,18,67,129
+default,zstd,html,1024,1–8 KiB,2,0,2010.5,1181,2840,4021
+default,zstd,html,8192,8–64 KiB,2,0,12663.0,12473,12853,25326
+default,zstd,html,65536,64–512 KiB,8,0,166630.0,55877,268358,1392329
+default,zstd,js,0,<256 B,1,1,-4,-4,-4,-4
+default,zstd,js,256,256 B–1 KiB,3,0,285,162,325,772
+default,zstd,js,1024,1–8 KiB,4,0,1558.5,718,2508,6343
+default,zstd,js,65536,64–512 KiB,1,0,313167,313167,313167,313167
+default,zstd,js,524288,512 KiB–2 MiB,1,0,811392,811392,811392,811392
+default,zstd,json,0,<256 B,1,1,-9,-9,-9,-9
+default,zstd,json,1024,1–8 KiB,1,0,1097,1097,1097,1097
+default,zstd,json,8192,8–64 KiB,1,0,10034,10034,10034,10034
+default,zstd,json,65536,64–512 KiB,2,0,101041.0,69398,132684,202082
+default,zstd,json,524288,512 KiB–2 MiB,1,0,916113,916113,916113,916113
+default,zstd,svg,0,<256 B,1,0,1,1,1,1
+default,zstd,svg,256,256 B–1 KiB,2,0,132.5,96,169,265
+default,zstd,svg,1024,1–8 KiB,5,0,5212,1274,5374,22318
+default,zstd,svg,8192,8–64 KiB,2,0,11414.5,7736,15093,22829
+default,zstd,svg,65536,64–512 KiB,1,0,55688,55688,55688,55688
+default,zstd,txt,0,<256 B,2,2,-9.0,-9,-9,-18
+default,zstd,txt,256,256 B–1 KiB,1,0,220,220,220,220
+default,zstd,txt,1024,1–8 KiB,1,0,3868,3868,3868,3868
+default,zstd,txt,8192,8–64 KiB,1,0,37831,37831,37831,37831
+default,zstd,wasm,0,<256 B,1,1,-9,-9,-9,-9
+default,zstd,wasm,524288,512 KiB–2 MiB,1,0,370144,370144,370144,370144
+default,zstd,xml,0,<256 B,2,0,30.0,0,60,60
+default,zstd,xml,8192,8–64 KiB,1,0,30900,30900,30900,30900
+default,zstd,xml,65536,64–512 KiB,1,0,112669,112669,112669,112669

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="chart-two-renders-root" viewBox="0 0 660 328" width="660" data-natural-width="660" role="img" aria-labelledby="chart-two-renders-title chart-two-renders-desc">
+  <title id="chart-two-renders-title">One chart file, two renders</title>
+  <desc id="chart-two-renders-desc">One TypeScript chart file is used twice. At build time the Astro component renders it to an SVG that goes into the HTML and shows without JavaScript. In the browser, when the chart comes near the screen, mountChart loads the same file, adopts that SVG and lays it out again at the real width, with a tooltip and keyboard focus.</desc>
+  <style>
+    #chart-two-renders-root {
+      --dd-paper:       var(--background);
+      --dd-paper-2:     color-mix(in srgb, var(--foreground) 4%, var(--background));
+      --dd-ink:         var(--foreground);
+      --dd-muted:       var(--muted-foreground);
+      --dd-soft:        var(--muted-foreground);
+      --dd-rule-solid:  var(--border);
+      --dd-accent:      var(--primary);
+      --dd-accent-tint: color-mix(in srgb, var(--primary) 8%, var(--background));
+      --dd-sans:  var(--fnt_Instrument_Sans), ui-sans-serif, system-ui, sans-serif;
+      --dd-mono:  var(--fnt_Maple_Mono), ui-monospace, monospace;
+    }
+    #chart-two-renders-root .name { font-family: var(--dd-sans); font-size: 14px; font-weight: 600; fill: var(--dd-ink); text-anchor: middle; }
+    #chart-two-renders-root .sub  { font-family: var(--dd-mono); font-size: 11px; fill: var(--dd-muted); text-anchor: middle; }
+    #chart-two-renders-root .tag  { font-family: var(--dd-mono); font-size: 9px; letter-spacing: 0.08em; text-anchor: middle; }
+    #chart-two-renders-root .lbl  { font-family: var(--dd-mono); font-size: 10px; letter-spacing: 0.06em; fill: var(--dd-soft); text-anchor: middle; }
+    #chart-two-renders-root .eyebrow { font-family: var(--dd-mono); font-size: 9px; letter-spacing: 0.14em; fill: var(--dd-soft); }
+  </style>
+  <defs>
+    <marker id="chart-two-renders-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="var(--dd-muted)"/>
+    </marker>
+  </defs>
+
+  <!-- Zones: where each render runs (drawn first) -->
+  <rect x="212" y="20" width="436" height="120" rx="8" fill="color-mix(in srgb, var(--dd-ink) 2%, transparent)" stroke="color-mix(in srgb, var(--dd-ink) 22%, transparent)" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <rect x="224" y="24" width="64" height="16" rx="2" fill="var(--dd-paper)"/>
+  <text class="eyebrow" x="230" y="36">AT BUILD</text>
+  <rect x="212" y="188" width="436" height="120" rx="8" fill="color-mix(in srgb, var(--dd-ink) 2%, transparent)" stroke="color-mix(in srgb, var(--dd-ink) 22%, transparent)" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <rect x="224" y="192" width="106" height="16" rx="2" fill="var(--dd-paper)"/>
+  <text class="eyebrow" x="230" y="204">IN THE BROWSER</text>
+
+  <!-- Arrows (before nodes) -->
+  <path d="M 172,160 H 184 Q 192,160 192,152 V 96 Q 192,88 200,88 H 232" fill="none" stroke="var(--dd-muted)" stroke-width="1.2" marker-end="url(#chart-two-renders-arrow)"/>
+  <path d="M 172,184 H 184 Q 192,184 192,192 V 248 Q 192,256 200,256 H 232" fill="none" stroke="var(--dd-muted)" stroke-width="1.2" marker-end="url(#chart-two-renders-arrow)"/>
+  <line x1="388" y1="88" x2="472" y2="88" stroke="var(--dd-muted)" stroke-width="1.2" marker-end="url(#chart-two-renders-arrow)"/>
+  <line x1="388" y1="256" x2="472" y2="256" stroke="var(--dd-muted)" stroke-width="1.2" marker-end="url(#chart-two-renders-arrow)"/>
+  <line x1="556" y1="120" x2="556" y2="224" stroke="var(--dd-muted)" stroke-width="1.2" marker-end="url(#chart-two-renders-arrow)"/>
+
+  <!-- Arrow labels on masks, 6px from their line -->
+  <rect x="397" y="66" width="66" height="16" rx="2" fill="var(--dd-paper)"/>
+  <text class="lbl" x="430" y="78">INTO HTML</text>
+  <rect x="394" y="234" width="72" height="16" rx="2" fill="var(--dd-paper)"/>
+  <text class="lbl" x="430" y="246">REAL WIDTH</text>
+  <rect x="564" y="156" width="54" height="16" rx="2" fill="var(--dd-paper)"/>
+  <text class="lbl" x="591" y="168">ADOPTED</text>
+
+  <!-- Nodes -->
+  <g>
+    <rect x="20" y="140" width="152" height="64" rx="6" fill="var(--dd-paper)"/>
+    <rect x="20" y="140" width="152" height="64" rx="6" fill="var(--dd-accent-tint)" stroke="var(--dd-accent)" stroke-width="1.2"/>
+    <rect x="28" y="148" width="76" height="14" rx="2" fill="none" stroke="var(--dd-accent)" stroke-width="0.8"/>
+    <text class="tag" x="66" y="158" fill="var(--dd-accent)">POST ASSET</text>
+    <text class="name" x="96" y="180">Chart file</text>
+    <text class="sub" x="96" y="196">*.chart.ts</text>
+  </g>
+  <g>
+    <rect x="232" y="56" width="156" height="64" rx="6" fill="var(--dd-paper)"/>
+    <rect x="232" y="56" width="156" height="64" rx="6" fill="var(--dd-paper)" stroke="var(--dd-rule-solid)" stroke-width="1"/>
+    <rect x="240" y="64" width="42" height="14" rx="2" fill="none" stroke="var(--dd-rule-solid)" stroke-width="0.8"/>
+    <text class="tag" x="261" y="74" fill="var(--dd-muted)">ASTRO</text>
+    <text class="name" x="310" y="96">Build render</text>
+    <text class="sub" x="310" y="112">renderChartSvg</text>
+  </g>
+  <g>
+    <rect x="472" y="56" width="168" height="64" rx="6" fill="var(--dd-paper)"/>
+    <rect x="472" y="56" width="168" height="64" rx="6" fill="var(--dd-paper)" stroke="var(--dd-rule-solid)" stroke-width="1"/>
+    <rect x="480" y="64" width="34" height="14" rx="2" fill="none" stroke="var(--dd-rule-solid)" stroke-width="0.8"/>
+    <text class="tag" x="497" y="74" fill="var(--dd-muted)">HTML</text>
+    <text class="name" x="556" y="96">Static SVG</text>
+    <text class="sub" x="556" y="112">visible without JS</text>
+  </g>
+  <g>
+    <rect x="232" y="224" width="156" height="64" rx="6" fill="var(--dd-paper)"/>
+    <rect x="232" y="224" width="156" height="64" rx="6" fill="var(--dd-paper)" stroke="var(--dd-rule-solid)" stroke-width="1"/>
+    <rect x="240" y="232" width="48" height="14" rx="2" fill="none" stroke="var(--dd-rule-solid)" stroke-width="0.8"/>
+    <text class="tag" x="264" y="242" fill="var(--dd-muted)">SCRIPT</text>
+    <text class="name" x="310" y="264">Browser host</text>
+    <text class="sub" x="310" y="280">mountChart</text>
+  </g>
+  <g>
+    <rect x="472" y="224" width="168" height="64" rx="6" fill="var(--dd-paper)"/>
+    <rect x="472" y="224" width="168" height="64" rx="6" fill="var(--dd-paper)" stroke="var(--dd-ink)" stroke-width="1"/>
+    <rect x="480" y="232" width="30" height="14" rx="2" fill="none" stroke="var(--dd-rule-solid)" stroke-width="0.8"/>
+    <text class="tag" x="495" y="242" fill="var(--dd-muted)">DOM</text>
+    <text class="name" x="556" y="264">Live chart</text>
+    <text class="sub" x="556" y="280">tooltip, keyboard focus</text>
+  </g>
+</svg>

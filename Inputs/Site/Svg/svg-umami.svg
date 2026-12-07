@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="umami-architecture-root" viewBox="0 0 660 300" width="660" data-natural-width="660" role="img" aria-labelledby="umami-architecture-title umami-architecture-desc">
+  <title id="umami-architecture-title">Self-hosted Umami behind Caddy</title>
+  <desc id="umami-architecture-desc">Visitors reach Caddy over HTTPS, and Caddy forwards two paths to Umami inside a private network with no public access; an admin device reaches Umami through a NetBird tunnel, and Umami stores its data in PostgreSQL.</desc>
+  <style>
+    #umami-architecture-root {
+      --dd-paper:       var(--background);
+      --dd-paper-2:     color-mix(in srgb, var(--foreground) 4%, var(--background));
+      --dd-ink:         var(--foreground);
+      --dd-muted:       var(--muted-foreground);
+      --dd-soft:        var(--muted-foreground);
+      --dd-rule-solid:  var(--border);
+      --dd-accent:      var(--primary);
+      --dd-accent-tint: color-mix(in srgb, var(--primary) 8%, var(--background));
+      --dd-sans: var(--fnt_Instrument_Sans), ui-sans-serif, system-ui, sans-serif;
+      --dd-mono: var(--fnt_Maple_Mono), ui-monospace, monospace;
+    }
+    #umami-architecture-root .name { font-family: var(--dd-sans); font-size: 14px; font-weight: 600; fill: var(--dd-ink); text-anchor: middle; }
+    #umami-architecture-root .sub  { font-family: var(--dd-mono); font-size: 11px; fill: var(--dd-muted); text-anchor: middle; }
+    #umami-architecture-root .tag  { font-family: var(--dd-mono); font-size: 9px; letter-spacing: 0.08em; text-anchor: middle; }
+    #umami-architecture-root .lbl  { font-family: var(--dd-mono); font-size: 10px; letter-spacing: 0.06em; fill: var(--dd-soft); text-anchor: middle; }
+    #umami-architecture-root .eyebrow { font-family: var(--dd-mono); font-size: 9px; letter-spacing: 0.14em; fill: var(--dd-soft); }
+  </style>
+  <defs>
+    <marker id="umami-architecture-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="var(--dd-muted)"/>
+    </marker>
+    <marker id="umami-architecture-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="var(--dd-accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Zone: the private network (drawn first) -->
+  <rect x="440" y="20" width="200" height="224" rx="8" fill="color-mix(in srgb, var(--dd-ink) 2%, transparent)" stroke="color-mix(in srgb, var(--dd-ink) 22%, transparent)" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <rect x="456" y="24" width="120" height="16" rx="2" fill="var(--dd-paper)"/>
+  <text class="eyebrow" x="462" y="36">NO PUBLIC ACCESS</text>
+
+  <!-- Arrows (before nodes) -->
+  <line x1="160" y1="74" x2="238" y2="74" stroke="var(--dd-muted)" stroke-width="1.2" marker-end="url(#umami-architecture-arrow)"/>
+  <line x1="380" y1="74" x2="468" y2="74" stroke="var(--dd-accent)" stroke-width="1.4" marker-end="url(#umami-architecture-arrow-accent)"/>
+  <path d="M 160,192 H 402 Q 410,192 410,184 V 104 Q 410,96 418,96 H 468" fill="none" stroke="var(--dd-muted)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#umami-architecture-arrow)"/>
+  <line x1="540" y1="116" x2="540" y2="158" stroke="var(--dd-muted)" stroke-width="1.2" marker-end="url(#umami-architecture-arrow)"/>
+
+  <!-- Arrow labels on masks, 6px above their line -->
+  <rect x="178" y="52" width="44" height="16" rx="2" fill="var(--dd-paper)"/>
+  <text class="lbl" x="200" y="64">HTTPS</text>
+  <rect x="388" y="52" width="74" height="16" rx="2" fill="var(--dd-paper)"/>
+  <text class="lbl" x="425" y="64">TWO PATHS</text>
+  <rect x="226" y="170" width="108" height="16" rx="2" fill="var(--dd-paper)"/>
+  <text class="lbl" x="280" y="182">NETBIRD TUNNEL</text>
+
+  <!-- Nodes -->
+  <g>
+    <rect x="20" y="52" width="140" height="64" rx="6" fill="var(--dd-paper)"/>
+    <rect x="20" y="52" width="140" height="64" rx="6" fill="var(--dd-paper-2)" stroke="var(--dd-rule-solid)" stroke-width="1"/>
+    <rect x="28" y="60" width="30" height="14" rx="2" fill="none" stroke="var(--dd-rule-solid)" stroke-width="0.8"/>
+    <text class="tag" x="43" y="70" fill="var(--dd-muted)">EXT</text>
+    <text class="name" x="90" y="92">Visitor</text>
+    <text class="sub" x="90" y="108">browser</text>
+  </g>
+  <g>
+    <rect x="240" y="52" width="140" height="64" rx="6" fill="var(--dd-paper)"/>
+    <rect x="240" y="52" width="140" height="64" rx="6" fill="var(--dd-accent-tint)" stroke="var(--dd-accent)" stroke-width="1.2"/>
+    <rect x="248" y="60" width="36" height="14" rx="2" fill="none" stroke="var(--dd-accent)" stroke-width="0.8"/>
+    <text class="tag" x="266" y="70" fill="var(--dd-accent)">EDGE</text>
+    <text class="name" x="310" y="92">Caddy</text>
+    <text class="sub" x="310" y="108">reverse proxy</text>
+  </g>
+  <g>
+    <rect x="470" y="52" width="140" height="64" rx="6" fill="var(--dd-paper)"/>
+    <rect x="470" y="52" width="140" height="64" rx="6" fill="var(--dd-paper)" stroke="var(--dd-ink)" stroke-width="1"/>
+    <rect x="478" y="60" width="30" height="14" rx="2" fill="none" stroke="var(--dd-rule-solid)" stroke-width="0.8"/>
+    <text class="tag" x="493" y="70" fill="var(--dd-muted)">APP</text>
+    <text class="name" x="540" y="92">Umami</text>
+    <text class="sub" x="540" y="108">analytics app</text>
+  </g>
+  <g>
+    <rect x="470" y="160" width="140" height="64" rx="6" fill="var(--dd-paper)"/>
+    <rect x="470" y="160" width="140" height="64" rx="6" fill="var(--dd-paper-2)" stroke="var(--dd-muted)" stroke-width="1"/>
+    <rect x="478" y="168" width="24" height="14" rx="2" fill="none" stroke="var(--dd-rule-solid)" stroke-width="0.8"/>
+    <text class="tag" x="490" y="178" fill="var(--dd-muted)">DB</text>
+    <text class="name" x="540" y="200">PostgreSQL</text>
+    <text class="sub" x="540" y="216">data store</text>
+  </g>
+  <g>
+    <rect x="20" y="160" width="140" height="64" rx="6" fill="var(--dd-paper)"/>
+    <rect x="20" y="160" width="140" height="64" rx="6" fill="var(--dd-paper-2)" stroke="var(--dd-rule-solid)" stroke-width="1" stroke-dasharray="4,3"/>
+    <rect x="28" y="168" width="30" height="14" rx="2" fill="none" stroke="var(--dd-rule-solid)" stroke-width="0.8"/>
+    <text class="tag" x="43" y="178" fill="var(--dd-muted)">VPN</text>
+    <text class="name" x="90" y="200">Admin device</text>
+    <text class="sub" x="90" y="216">on NetBird</text>
+  </g>
+
+  <!-- Legend strip -->
+  <line x1="20" y1="262" x2="640" y2="262" stroke="var(--dd-rule-solid)" stroke-width="0.8"/>
+  <line x1="20" y1="284" x2="44" y2="284" stroke="var(--dd-accent)" stroke-width="1.4" marker-end="url(#umami-architecture-arrow-accent)"/>
+  <text class="lbl" x="52" y="288" style="text-anchor: start">PUBLIC REQUEST PATH</text>
+  <line x1="230" y1="284" x2="254" y2="284" stroke="var(--dd-muted)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#umami-architecture-arrow)"/>
+  <text class="lbl" x="262" y="288" style="text-anchor: start">PRIVATE TUNNEL</text>
+</svg>

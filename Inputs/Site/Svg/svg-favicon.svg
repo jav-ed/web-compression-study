@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="13 3 56 56">
+  <clipPath id="cut"><rect x="0" y="0" width="96" height="48"/></clipPath>
+  <rect x="13" y="3" width="56" height="56" rx="10" fill="#0f172a"/>
+  <path
+    d="M 64.20 22.75 A 30 30 0 1 0 64.20 73.25 A 26 26 0 0 1 64.20 22.75"
+    fill="none"
+    stroke="white"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    clip-path="url(#cut)"
+  />
+</svg>
