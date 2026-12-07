@@ -1,0 +1,46 @@
+@layer components {
+  /* Mark the img; Astro's existing picture hosts the overlay without extra markup. */
+  picture:has(> img.ai-image) {
+    display: block;
+    position: relative;
+    height: 100%;
+    container: ai-image / inline-size;
+  }
+
+  picture:has(> img.ai-image)::after {
+    /* Use recognizable initials visually and the full localized disclosure as alternative text. */
+    content: "AI" / var(--ai-image-label);
+    position: absolute;
+    inset-block-start: 1.5cqi;
+    left: 1.5cqi;
+    display: grid;
+    place-items: center;
+    width: 5cqi;
+    height: 5cqi;
+    border-radius: 50%;
+    /* Blur the image itself without adding a tinted background. */
+    background: transparent;
+    backdrop-filter: blur(0.6cqi);
+    color: white;
+    font-family: var(--font-secondary);
+    font-size: 2cqi;
+    font-weight: 700;
+    line-height: 1;
+    direction: ltr;
+    pointer-events: none;
+  }
+
+  /* A smaller circle and matching lettering keep the bridge image's badge quiet. */
+  picture:has(> img.ai-image.ai-image-small)::after {
+    width: 4cqi;
+    height: 4cqi;
+    font-size: 1.6cqi;
+  }
+
+  /* Omit unreadably small badges based on the image width, not the viewport. */
+  @container ai-image (inline-size < 16rem) {
+    picture:has(> img.ai-image)::after {
+      content: none;
+    }
+  }
+}
