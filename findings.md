@@ -81,6 +81,8 @@ On an identical p120 rebuild the cache restored every sidecar in **0.066 seconds
 | Primed by p120 | 341 | 0 | 0.066 | 0.068 |
 | Primed by p118 | 150 | 191 | 19.70 | 38.02 |
 
+The reused files were the cheap ones. Comparing the two release trees by SHA-256, all 112 JavaScript files, all 33 SVG files, both text files and 3 of 13 CSS files were unchanged (4,458,991 bytes). 176 of the 179 HTML pages changed and 3 were new, the 2 XML files changed, and 10 CSS files were new under new hashed names. The update added a subtopic to the site menu, which appears on every page. The deploy of p120 itself logged the same reuse, 150 restored and 191 compressed files per codec, in 19.9 seconds of codec phases. [Release comparison](Data/release_diff.csv)
+
 ## 4. What reaches the reader?
 
 On Caddy 2.11.7 with `precompressed br zstd gzip`, equal client weights picked **Brotli** in both tested header orders. The weighted requests picked the preferred available sidecar. For the 17,195-byte English 404 file, selecting Brotli transferred **3,782 body bytes**. The test uses the default Compressor levels. These were staged loopback requests with the site's precompression order and dynamic `encode zstd gzip` settings. [90 raw responses](Data/http.csv), [Caddy check](Code/Bench/reader.py), [Caddy file server](https://caddyserver.com/docs/caddyfile/directives/file_server)
