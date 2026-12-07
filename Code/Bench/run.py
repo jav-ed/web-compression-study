@@ -15,8 +15,8 @@ def arguments():
     parser = argparse.ArgumentParser(description="Run the pinned Web Compression Study on Linux.")
     parser.add_argument("--phase", nargs="+", choices=PHASES, default=PHASES)
     parser.add_argument("--binary", type=Path, default=BINARY)
-    # Required: the release trees live on the owner's server, and a public script names no server path.
-    parser.add_argument("--release-root", type=Path, required=True, help="folder holding the two release trees named in Inputs/releases.csv")
+    # No default: the release trees live on the owner's server, and a public script names no server path.
+    parser.add_argument("--release-root", type=Path, help="folder holding the two release trees named in Inputs/releases.csv; every phase except charts needs it")
     parser.add_argument("--data-dir", type=Path, default=ROOT / "Data")
     parser.add_argument("--charts-dir", type=Path, default=ROOT / "Charts")
     return parser.parse_args()
@@ -37,6 +37,8 @@ def run(options):
         from charts import render
         render(options.data_dir, options.charts_dir)
         return
+    if options.release_root is None:
+        raise SystemExit(f"--release-root is required for the phases {options.phase}: pass the folder that holds the two release trees named in Inputs/releases.csv. Only '--phase charts' runs without it.")
     binary = options.binary.resolve(strict=True)
     if sha256(binary) != BINARY_HASH:
         raise ValueError(f"Compressor build mismatch: expected SHA-256 {BINARY_HASH} for {binary}")
