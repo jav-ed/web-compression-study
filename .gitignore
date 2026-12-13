@@ -37,3 +37,5 @@ node_modules/
 Thumbs.db
 *.swp
 *~
+.agents/skills/*
+.claude/
