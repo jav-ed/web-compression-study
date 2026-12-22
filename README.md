@@ -1,15 +1,38 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Project_Manag/Docs/Brand/readme-opening-dark.svg">
+  <img src="Project_Manag/Docs/Brand/readme-opening-light.svg" width="100%" alt="Which level is worth the wait? File size against CPU time for every measured level. The marked levels are gzip 7, Zstandard 15 and Brotli 10.">
+</picture>
+
 # Web Compression Study
 
-Measured answers to one question a website builder has before deploying a static site: which files to precompress, with which format and at which level. The study compares Brotli, gzip and Zstandard across their levels, on the kinds of text files a site ships (HTML, CSS, JavaScript, SVG, JSON, XML and others), small and large, and records the bytes saved, the time and the CPU and memory each setting costs.
+Before a static site goes online, its text files can be compressed once, for every visitor. Which format, and which level? We measured 46 levels of Brotli, gzip and Zstandard on 83 inputs.
 
-The files are compressed with the [Compressor](Project_Manag/Docs/Descr/linker_Descr.md), a Rust tool that writes `.br`, `.gz` and `.zst` files next to a build's files, the way javedab.com is deployed.
+**[Findings](findings.md)** · **[Questions](questions.md)** · **[Machine and method](machine.md)** · **[Charts](Charts)**
 
-Every figure names the machine it was measured on, and a script in this repository reproduces it. The findings feed posts on [javedab.com](https://javedab.com).
+## In short
 
-- [Findings](findings.md) gives the deploy recommendation, the measured trade-offs and the scope of each answer.
-- [Questions](questions.md) defines the decisions the study measures.
-- [Inputs and licences](Inputs/licences.md) documents the frozen fixture panel and the checksums of the two case-study releases.
-- [Machine and method](machine.md) names the binary, dependencies and controls used on g12.
+A slightly lower level saves most of the waiting. For one release of javedab.com, this cut the compression time from **22.3 to 7.7 seconds**, and the files grew only a little:
+
+| Format | Usual setting of compressor | Good choice | Files grow by |
+|---|---|---|---|
+| Brotli | 11 | **10** | 1.48% |
+| gzip | 12 | **7** | 3.53% |
+| Zstandard | 19 | **15** | 1.43% |
+
+- **Brotli gave the smallest files** of the three on this site.
+- **Very small files can be skipped.** On this site, files under 512 bytes were 44 of 341, and leaving them out added about 4 KB in total.
+
+The times come from one server, with two workers and without a cache. The [findings](findings.md) say how far each answer reaches.
+
+## Use the result
+
+The files were compressed with [compressor](https://github.com/jav-ed/compressor), a small tool that writes the `.br`, `.gz` and `.zst` files next to your build:
+
+```bash
+compressor --dir dist --brotli-level 10 --gzip-level 7 --zstd-level 15 --threads 2
+```
+
+[Inputs and licenses](Inputs/licences.md) lists the test files and where they come from. The related study on pictures is [web-perf-studies](https://github.com/jav-ed/web-perf-studies): AVIF, WebP, JPEG XL and others.
 
 ## Repeat the measurements
 
@@ -37,6 +60,10 @@ The runner checks the source bytes and resumes accepted cells in the chosen data
 nice -n 19 ionice -c 3 uv run --locked python Code/Bench/run.py --phase charts
 ```
 
-## Licence
+## License
 
-The [Islamic Software License - Copyleft (ISL-C)](LICENSE), version 1.2.
+Open source under the [Islamic Software License, Copyleft (ISL-C) 1.2](LICENSE). You may use, change and share it, and changed versions stay open too. It does not allow harmful uses, so it is not on the OSI's list.
+
+Responsibility · [Inshallah](https://zetunweb.com/en/inshallah/)
+
+Created by [Zetun Web](https://zetunweb.com/en/)
